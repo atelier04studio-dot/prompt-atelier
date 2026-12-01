@@ -164,6 +164,9 @@ footer.site .n{margin-left:auto;font-size:11px;color:var(--muted)}
   header.site nav button{padding:8px 6px}
   .settings-bar input[type=text]{min-width:0;width:100%}
 }
+  .group-label { flex-basis:100%; font-size:11px; letter-spacing:.18em; font-weight:700; color:var(--muted); margin:12px 0 0; }
+  .chip .ic { width:36px; height:36px; display:block; margin:0 auto 3px; stroke:#555; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .chip.on .ic { stroke:var(--accent); }
 </style>
 </head>
 <body>
@@ -317,28 +320,83 @@ const CATEGORIES = [
  {id:"subject", en:"SUBJECT", jp:"人物", scope:"person", desc:"人物の基本設定です。",
   opts:[["若い男性","a young man"],["若い女性","a young woman"],["少年","a boy"],["少女","a girl"],["青年","a young adult man"],["大人の男性","an adult man"],["大人の女性","an adult woman"],["老人","an elderly man"],["老婦人","an elderly woman"],["少年と少女","a boy and a girl"],["子供","a child"],["双子","twins"],["カップル","a couple"],["複数人のグループ","a group of people"]]},
  {id:"body", en:"APPEARANCE", jp:"外見・体型", scope:"person", desc:"年齢感、身長、体型など。",
-  opts:[["長身","tall"],["小柄","petite"],["細身","slim build"],["がっしりした体型","muscular build"],["中肉中背","average build"],["背が高く細身","tall and slender"],["華奢","delicate build"],["しなやかな体型","lean toned body"],["色白","fair skin"],["小麦色の肌","tanned skin"],["健康的な体型","healthy, fit body"],["ぽっちゃり","chubby build"]]},
+  opts:[["長身","tall"],["小柄","petite"],["細身","slim build"],["がっしりした体型","muscular build"],["背が高くて筋肉質","tall and muscular build"],["中肉中背","average build"],["背が高く細身","tall and slender"],["華奢","delicate build"],["しなやかな体型","lean toned body"],["色白","fair skin"],["小麦色の肌","tanned skin"],["健康的な体型","healthy, fit body"],["ぽっちゃり","chubby build"]]},
  {id:"facevibe", en:"FACE DIRECTION", jp:"顔の方向性", scope:"person", desc:"顔の印象の方向性です。",
-  opts:[["綺麗系","beautiful, elegant face"],["かわいい","cute face"],["男らしい","masculine face"],["女らしい","feminine face"],["大人っぽい","mature-looking face"],["幼い","youthful, baby-faced"],["中性的","androgynous face"],["凛々しい","dignified, sharp-looking face"],["柔らかな印象","soft, gentle facial impression"],["クール","cool, composed look"],["色っぽい","alluring look"],["知的","intelligent look"],["ワイルド","wild, rugged look"],["清楚","pure, neat and clean look"],["爽やか","fresh, refreshing look"],["天然","natural, unadorned look"],["ミステリアス","mysterious look"],["エレガント","elegant look"]]},
- {id:"facefeat", en:"FACE FEATURES", jp:"顔の特徴", scope:"person", multi:true, desc:"目や口の大きさ・形などを簡単に。複数選べます。",
-  opts:[["大きな目","large eyes"],["切れ長の目","long, sharp eyes"],["垂れ目","drooping eyes"],["つり目","upturned eyes"],["一重まぶた","monolids"],["二重まぶた","double eyelids"],["三白眼","sanpaku eyes"],["長いまつげ","long eyelashes"],["大きな口","large mouth"],["小さな口","small mouth"],["厚い唇","full lips"],["薄い唇","thin lips"],["口角が上がっている","upturned corners of the mouth"],["高い鼻","high nose bridge"],["小さな鼻","small nose"],["シャープな顎","sharp jawline"],["そばかす","freckles"],["泣きぼくろ","a mole under the eye"],["八重歯","slightly prominent canine tooth"],["涙袋","pronounced under-eye bags (aegyo-sal)"],["平行二重","parallel double eyelids"],["末広二重","tapered double eyelids"],["小顔","small face"],["丸顔","round face"],["面長","long face"],["えくぼ","dimples"],["整った顔立ち","well-proportioned features"]]},
- {id:"hair", en:"HAIR", jp:"髪型・髪色", scope:"person", desc:"髪型と髪色です。",
-  opts:[["銀髪ウルフカット","silver hair, wolf cut"],["黒髪ウルフカット","black hair, wolf cut"],["黒髪ロング","long black hair"],["銀髪ロング","long silver hair"],["金髪ショート","short blonde hair"],["茶髪ボブ","brown bob hair"],["ポニーテール","ponytail"],["三つ編み","braided hair"],["お団子ヘア","hair bun"],["濡れ髪","wet-look hair"],["毛束感のある髪","hair with defined strands and texture"],["黒髪ストレートロング","long straight black hair"],["ショートカット","short haircut"],["姫カット","hime cut"],["ツインテール","twintails"],["シースルーバング","see-through bangs"],["前髪なし","no bangs, forehead exposed"],["茶髪ロング","long brown hair"],["ハイトーンカラー","high-tone colored hair"],["インナーカラー","inner color hair"],["メッシュ・ハイライト","highlighted hair"],["パーマ","permed hair"],["外ハネ","outward-flipped hair ends"]]},
- {id:"expression", en:"EXPRESSION", jp:"表情・視線", scope:"person", desc:"表情と視線の向きです。",
-  opts:[["微笑み","gentle smile"],["真剣な表情","serious expression"],["無表情","expressionless"],["笑顔","bright smile"],["憂いのある表情","melancholic expression"],["怒り","angry expression"],["驚き","surprised expression"],["カメラ目線","looking at the viewer"],["横目","looking sideways"],["目を伏せる","eyes cast down"],["後ろ姿（顔を見せない）","seen from behind, face not visible"],["ウィンク","winking"],["舌を出す","playfully sticking tongue out"],["照れ笑い","embarrassed smile"],["泣き顔","tearful expression"],["眠そう","sleepy expression"],["ドヤ顔","smug expression"],["口を開けて笑う","laughing with mouth open"]]},
- {id:"outfit", en:"OUTFIT", jp:"衣装・装飾", scope:"person", desc:"衣装と装飾品です。",
-  opts:[["黒スーツ","black suit"],["和服","kimono"],["着物（男物）","men's kimono"],["白シャツ","white shirt"],["制服","school uniform"],["ドレス","elegant dress"],["軍服","military uniform"],["パーカー","hoodie"],["革ジャン","leather jacket"],["眼鏡","glasses"],["ピアス","earrings"],["黒手袋","black gloves"],["カジュアル","casual clothes"],["ワンピース","one-piece dress"],["ニット","knit sweater"],["デニムコーデ","denim outfit"],["ジャケット","jacket"],["ロングコート","long coat"],["浴衣","yukata"],["メイド服","maid outfit"],["執事服","butler outfit"],["スポーツウェア","sportswear"],["パジャマ","pajamas"],["水着","swimsuit"]]},
+  opts:[["綺麗系","elegant, refined beauty"],["美しい","beautiful face"],["かわいい","cute face"],["男らしい","masculine face"],["女らしい","feminine face"],["大人っぽい","mature-looking face"],["幼い","youthful, baby-faced"],["中性的","androgynous face"],["凛々しい","dignified, sharp-looking face"],["柔らかな印象","soft, gentle facial impression"],["クール","cool, composed look"],["色っぽい","alluring look"],["知的","intelligent look"],["ワイルド","wild, rugged look"],["清楚","pure, neat and clean look"],["爽やか","fresh, refreshing look"],["天然","natural, unadorned look"],["ミステリアス","mysterious look"],["エレガント","elegant look"]]},
+ {id:"facefeat", en:"FACE FEATURES", jp:"顔の特徴", scope:"person", multi:true, desc:"パーツごとに選べます。複数選択できます。",
+  groups:[
+   {label:"目", opts:[["大きな目","large eyes"],["切れ長の目","long, sharp eyes"],["垂れ目","drooping eyes"],["つり目","upturned eyes"],["一重まぶた","monolids"],["二重まぶた","double eyelids"],["平行二重","parallel double eyelids"],["末広二重","tapered double eyelids"],["三白眼","sanpaku eyes"],["長いまつげ","long eyelashes"],["涙袋","pronounced under-eye bags (aegyo-sal)"]]},
+   {label:"鼻", opts:[["高い鼻","high nose bridge"],["小さな鼻","small nose"]]},
+   {label:"口・唇", opts:[["大きな口","large mouth"],["小さな口","small mouth"],["厚い唇","full lips"],["薄い唇","thin lips"],["口角が上がっている","upturned corners of the mouth"],["八重歯","slightly prominent canine tooth"],["えくぼ","dimples"]]},
+   {label:"輪郭", opts:[["小顔","small face"],["丸顔","round face"],["面長","long face"],["シャープな顎","sharp jawline"],["整った顔立ち","well-proportioned features"]]},
+   {label:"肌・その他", opts:[["そばかす","freckles"],["泣きぼくろ","a mole under the eye"]]}
+  ]},
+ {id:"hairstyle", en:"HAIRSTYLE", jp:"髪型", scope:"person", desc:"髪型です。色は次の「髪色」で選びます。",
+  opts:[["ウルフカット","wolf cut","wolf"],["ロングストレート","long straight hair","long"],["セミロング","medium-length hair","semi"],["ボブ","bob haircut","bob"],["ショートカット","short haircut","short"],["マッシュ","mashroom haircut","short"],["ツーブロック","two-block haircut","short"],["センターパート","center-parted hair","center"],["七三分け","side-parted hair (7:3)","short"],["ポニーテール","ponytail","ponytail"],["ツインテール","twintails","twintails"],["ハーフアップ","half-up hairstyle","ponytail"],["お団子ヘア","hair bun","bun"],["三つ編み","braided hair","braid"],["編み込み","braided hair","braid"],["姫カット","hime cut","hime"],["パーマ・ウェーブ","wavy permed hair","wave"],["外ハネ","outward-flipped hair ends","wave"],["シースルーバング","see-through bangs","bob"],["前髪なし","no bangs, forehead exposed","long"],["濡れ髪","wet-look hair","long"],["毛束感のある髪","hair with defined strands and texture","wolf"],["ベリーショート","very short hair, buzz cut","short"]]},
+ {id:"haircolor", en:"HAIR COLOR", jp:"髪色", scope:"person", desc:"髪の色です。",
+  opts:[["黒","black hair"],["銀","silver hair"],["プラチナ","platinum hair"],["茶（ブラウン）","brown hair"],["ダークブラウン","dark brown hair"],["金（ブロンド）","blonde hair"],["アッシュグレー","ash grey hair"],["赤（レッド）","red hair"],["青（ブルー）","blue hair"],["ピンク","pink hair"],["紫（パープル）","purple hair"],["白（ホワイト）","white hair"],["緑（グリーン）","green hair"],["水色","light blue hair"],["オレンジ","orange hair"],["グラデーション","gradient-colored hair"],["インナーカラー","inner color hair"],["メッシュ・ハイライト","highlighted hair"],["ハイトーン","high-tone colored hair"]]},
+ {id:"expression", en:"EXPRESSION", jp:"表情", scope:"person", desc:"表情です。視線は次の項目で別に選べます。",
+  opts:[["微笑み","gentle smile"],["笑顔","bright smile"],["口を開けて笑う","laughing with mouth open"],["真剣な表情","serious expression"],["無表情","expressionless"],["憂いのある表情","melancholic expression"],["怒り","angry expression"],["驚き","surprised expression"],["ウィンク","winking"],["舌を出す","playfully sticking tongue out"],["照れ笑い","embarrassed smile"],["頬を染める","blushing"],["泣き顔","tearful expression"],["眠そう","sleepy expression"],["ドヤ顔","smug expression"],["あくび","yawning"],["口を尖らせる","pouting"]]},
+ {id:"gaze", en:"GAZE", jp:"視線", scope:"person", desc:"視線の向きです。表情と組み合わせられます。",
+  opts:[["カメラ目線","looking at the viewer"],["横目","looking sideways"],["目を伏せる","eyes cast down"],["伏し目がち","downcast eyes"],["上目遣い","looking up from under lashes"],["遠くを見る","gazing into the distance"],["相手を見つめる","gazing at the other person"],["目を閉じる","eyes closed"],["見返り","looking back over shoulder"]]},
+ {id:"outfit", en:"OUTFIT", jp:"衣装・装飾", scope:"person", color:true, desc:"衣装と装飾品です。下の色も選べます。",
+  groups:[
+   {label:"スーツ・制服", opts:[["黒スーツ","black suit"],["スーツ","suit"],["軍服","military uniform"],["制服","school uniform"],["執事服","butler outfit"],["メイド服","maid outfit"],["白衣","white lab coat"]]},
+   {label:"和服", opts:[["和服","kimono"],["着物（男物）","men's kimono"],["浴衣","yukata"],["袴","hakama"]]},
+   {label:"カジュアル", opts:[["白シャツ","white shirt"],["パーカー","hoodie"],["ニット","knit sweater"],["デニムコーデ","denim outfit"],["ジャケット","jacket"],["革ジャン","leather jacket"],["ロングコート","long coat"],["Tシャツ","t-shirt"],["カジュアル","casual clothes"]]},
+   {label:"ドレス・フォーマル", opts:[["ドレス","elegant dress"],["ワンピース","one-piece dress"],["タキシード","tuxedo"],["ウェディングドレス","wedding dress"]]},
+   {label:"部屋着・その他", opts:[["パジャマ","pajamas"],["スポーツウェア","sportswear"],["水着","swimsuit"],["エプロン","apron"]]},
+   {label:"装飾品", opts:[["眼鏡","glasses"],["ピアス","earrings"],["黒手袋","black gloves"],["ネックレス","necklace"],["帽子","hat"],["マフラー","scarf"],["腕時計","wristwatch"],["指輪","ring"]]}
+  ]},
  {id:"pose", en:"POSE", jp:"ポーズ", scope:"person", desc:"姿勢と動作です。",
   opts:[["立ち姿","standing"],["座る","sitting"],["歩く","walking"],["振り返る","looking back over shoulder"],["腕組み","arms crossed"],["手を伸ばす","reaching out a hand"],["横たわる","lying down"],["後ろ姿","standing with back turned"],["走る","running"],["頬杖","chin resting on hand"],["ジャンプ","jumping"],["踊る","dancing"],["物を持つ","holding an object"],["ピースサイン","peace sign"],["寝転ぶ","lying on side"],["膝を抱える","hugging knees"]]},
- {id:"composition", en:"COMPOSITION", jp:"構図・アングル", scope:"scene", desc:"画面の切り取り方です。",
-  opts:[["全身","full body shot"],["上半身","upper body shot"],["バストアップ","close-up portrait"],["正面","front view"],["横顔","profile view"],["後ろ姿","from behind"],["斜めから","three-quarter view"],["見上げるアングル","low angle"],["見下ろすアングル","high angle"],["広角","wide shot"],["引きの構図","long shot, small figure in scenery"],["顔のアップ","extreme close-up of the face"],["膝上ショット","cowboy shot, framed from the knees up"],["自撮り風","selfie style"],["二人並び","two people standing side by side"]]},
+ {id:"composition", en:"COMPOSITION", jp:"構図", scope:"scene", desc:"画面の切り取り方です。アングルは次の項目で別に選べます。",
+  opts:[["全身","full body shot"],["上半身","upper body shot"],["バストアップ","close-up portrait"],["顔のアップ","extreme close-up of the face"],["膝上ショット","cowboy shot, framed from the knees up"],["引きの構図","long shot, small figure in scenery"],["広角","wide shot"],["二人並び","two people standing side by side"],["自撮り風","selfie style"],["シネマスコープ風","cinematic widescreen framing"]]},
+ {id:"angle", en:"ANGLE", jp:"アングル", scope:"scene", desc:"カメラの角度・向きです。",
+  opts:[["正面","front view"],["斜めから","three-quarter view"],["横顔","profile view"],["後ろ姿","from behind"],["見上げるアングル","low angle"],["見下ろすアングル","high angle"],["真上から","directly from above"],["後ろ斜めから","from behind at an angle"],["傾いたアングル","dutch angle, tilted frame"]]},
  {id:"background", en:"BACKGROUND", jp:"背景・場所", scope:"scene", desc:"場所と背景です。",
-  opts:[["白背景","plain white background"],["夜の街","city street at night"],["和室","Japanese-style room"],["洋館の室内","western mansion interior"],["森","forest"],["海辺","seaside"],["雨の路地","rainy alley"],["神社","Shinto shrine"],["カフェ","cafe interior"],["図書館","library"],["廃墟","ruins"],["雪景色","snowy landscape"],["教室","classroom"],["オフィス","office"],["公園","park"],["都会のビル街","downtown cityscape"],["ビーチ","beach"],["温泉","hot spring"],["遊園地","amusement park"],["駅","train station"],["自宅のリビング","living room at home"],["グレーのスタジオ背景","studio shot, grey background"],["花畑","flower field"],["星空","starry sky"]]},
+  groups:[
+   {label:"室内", opts:[["和室","Japanese-style room"],["洋館の室内","western mansion interior"],["カフェ","cafe interior"],["図書館","library"],["教室","classroom"],["オフィス","office"],["自宅のリビング","living room at home"],["美術館","art museum interior"]]},
+   {label:"街・施設", opts:[["夜の街","city street at night"],["雨の路地","rainy alley"],["神社","Shinto shrine"],["都会のビル街","downtown cityscape"],["駅","train station"],["遊園地","amusement park"],["温泉","hot spring"]]},
+   {label:"自然・田舎", opts:[["森","forest"],["海辺","seaside"],["雪景色","snowy landscape"],["公園","park"],["ビーチ","beach"],["花畑","flower field"],["星空","starry sky"],["田園風景","rural countryside landscape"]]},
+   {label:"その他", opts:[["白背景","plain white background"],["グレーのスタジオ背景","studio shot, grey background"],["廃墟","ruins"]]}
+  ]},
  {id:"light", en:"LIGHT & COLOR", jp:"光・色彩", scope:"scene", desc:"光の当たり方と色調です。",
   opts:[["柔らかい自然光","soft natural light"],["夕景","sunset light"],["逆光","backlit"],["月明かり","moonlight"],["深紅の背景","deep crimson background"],["群青の背景","ultramarine background"],["青灰色の背景","blue-grey background"],["モノクロ","monochrome"],["暖色","warm tones"],["寒色","cool tones"],["映画のような光","cinematic lighting"],["明るい昼光","bright daylight"],["室内光","indoor lighting"],["ゴールデンアワー","golden hour"],["ブルーアワー","blue hour"],["パステルカラー","pastel colors"],["ビビッドな色彩","vivid colors"],["くすみカラー","muted, dusty colors"],["高コントラスト","high contrast"]]},
  {id:"style", en:"STYLE", jp:"画風・質感", scope:"scene", desc:"画風と仕上がりの質感です。",
   opts:[["写実的","photorealistic"],["アニメ調","anime style"],["漫画調","manga style"],["水彩画","watercolor painting"],["油彩画","oil painting"],["繊細な線画","delicate line art"],["映画風","cinematic"],["厚塗り","impasto painting"],["ドット絵","pixel art"],["3DCG","3D render"],["写真風","photo style"],["イラスト風","illustration style"],["少女漫画風","shoujo manga style"],["少年漫画風","shonen manga style"],["絵本風","picture book style"],["レトロ","retro style"],["サイバーパンク","cyberpunk"],["ファンタジー","fantasy art"],["ちびキャラ","chibi style"],["フラットなベクターイラスト","flat vector illustration"]]}
 ];
+/* grouped categories: flatten opts and remember spans for rendering */
+CATEGORIES.forEach(c=>{ if(c.groups){ c.spans=[]; c.opts=[]; c.groups.forEach(g=>{ c.spans.push([g.label, c.opts.length, g.opts.length]); c.opts.push(...g.opts); }); } });
+const COLORS = [["黒","black"],["白","white"],["赤","red"],["紺","navy"],["青","blue"],["緑","green"],["ピンク","pink"],["ベージュ","beige"],["グレー","grey"],["紫","purple"],["水色","light blue"],["黄色","yellow"],["金","gold"],["銀","silver"]];
+/* simple hairstyle pictograms (stroke drawings) */
+const HAIR_ICONS = {
+ long:'<path d="M10 44 L10 19 C10 7 38 7 38 19 L38 44 L30 44 L30 23 C30 16 18 16 18 23 L18 44 Z"/><ellipse cx="24" cy="27" rx="7.5" ry="9.5"/>',
+ semi:'<path d="M11 37 L11 19 C11 7 37 7 37 19 L37 37 L30 37 L30 23 C30 16 18 16 18 23 L18 37 Z"/><ellipse cx="24" cy="27" rx="7.5" ry="9.5"/>',
+ bob:'<path d="M11 33 C8 13 16 6 24 6 C32 6 40 13 37 33 C33 29 15 29 11 33 Z"/><ellipse cx="24" cy="26" rx="7.5" ry="9.5"/>',
+ short:'<path d="M13 23 C11 9 37 9 35 23 C31 17 17 17 13 23 Z"/><ellipse cx="24" cy="27" rx="7.5" ry="9.5"/>',
+ center:'<path d="M13 23 C11 9 37 9 35 23 C31 17 17 17 13 23 Z"/><path d="M24 10 L24 17"/><ellipse cx="24" cy="27" rx="7.5" ry="9.5"/>',
+ ponytail:'<path d="M13 23 C11 9 37 9 35 23 C31 17 17 17 13 23 Z"/><path d="M35 11 C43 15 42 29 36 35"/><ellipse cx="24" cy="27" rx="7.5" ry="9.5"/>',
+ twintails:'<path d="M13 23 C11 9 37 9 35 23 C31 17 17 17 13 23 Z"/><path d="M12 13 C5 19 6 33 12 39"/><path d="M36 13 C43 19 42 33 36 39"/><ellipse cx="24" cy="27" rx="7.5" ry="9.5"/>',
+ bun:'<circle cx="24" cy="6" r="4"/><path d="M13 25 C11 12 37 12 35 25 C31 19 17 19 13 25 Z"/><ellipse cx="24" cy="28" rx="7.5" ry="9.5"/>',
+ braid:'<path d="M13 23 C11 9 37 9 35 23 C31 17 17 17 13 23 Z"/><path d="M36 15 C41 22 34 27 38 34 C40 38 38 41 36 43"/><ellipse cx="24" cy="27" rx="7.5" ry="9.5"/>',
+ hime:'<path d="M11 37 L11 18 C11 7 37 7 37 18 L37 37 L30 37 L30 20 L18 20 L18 37 Z"/><path d="M17 16 L31 16"/><ellipse cx="24" cy="27" rx="7" ry="9"/>',
+ wave:'<path d="M12 41 C8 32 15 28 12 19 C10 9 18 5 24 5 C30 5 38 9 36 19 C33 28 40 32 36 41 C32 37 16 37 12 41 Z"/><ellipse cx="24" cy="26" rx="7.5" ry="9.5"/>',
+ wolf:'<path d="M11 31 L11 18 C11 7 37 7 37 18 L37 31 L32 26 L29 33 L24 27 L20 33 L16 26 L11 31 Z"/><ellipse cx="24" cy="26" rx="7.5" ry="9.5"/>'
+};
+/* free-input mini dictionary: common words are translated automatically */
+const FREEDICT = [["風になびく髪","hair flowing in the wind"],["頬を染める","blushing"],["口を開けて","with mouth open"],["歩きながら","while walking"],["走りながら","while running"],["笑顔","smile"],["泣き顔","tearful face"],["涙","tears"],["汗","sweat drops"],["照れる","embarrassed"],["笑って","laughing"],["怒って","angry"],["驚いて","surprised"],["座って","sitting"],["立って","standing"],["眼鏡","glasses"],["帽子","hat"],["マフラー","scarf"],["傘","umbrella"],["本","book"],["剣","sword"],["花","flowers"],["桜","cherry blossoms"],["紅葉","autumn leaves"],["猫","cat"],["犬","dog"],["鳥","bird"],["月","moon"],["星","stars"],["太陽","sun"],["雲","clouds"],["森","forest"],["海","sea"],["山","mountains"],["川","river"],["都会","city"],["田舎","countryside"],["夜","night"],["朝","morning"],["夕方","evening"],["雨","rain"],["雪","snow"],["大きい","large"],["小さい","small"],["長い","long"],["短い","short"],["赤い","red"],["青い","blue"],["白い","white"],["黒い","black"],["金色","gold"],["銀色","silver"],["美しい","beautiful"],["綺麗","beautiful"],["かわいい","cute"],["かっこいい","cool"],["優しい","gentle"],["真剣","serious"],["若い","young"],["高い","high"]];
+function translateFree(text){
+  const dict = [...FREEDICT].sort((a,b)=>b[0].length-a[0].length);
+  const parts=[]; let buf="", i=0;
+  const flush=()=>{ if(buf){ parts.push({t:buf, free:/[^\x00-\x7F]/.test(buf)}); buf=""; } };
+  while(i<text.length){
+    const hit = dict.find(([jp])=>text.startsWith(jp, i));
+    if(hit){ flush(); parts.push({t:hit[1], free:false}); i+=hit[0].length; }
+    else { buf+=text[i]; i++; }
+  }
+  flush(); return parts;
+}
 const catById = id => CATEGORIES.find(c=>c.id===id);
 
 /* EDIT parts */
@@ -370,7 +428,7 @@ const QUICK_PRESETS = [
 function allParts(s,m){ EDIT_PARTS.forEach(p=>s.parts[p.id]=m); }
 
 /* ================= STATE ================= */
-function emptySel(){ const o={}; CATEGORIES.forEach(c=>o[c.id]={opt:null,multi:[],free:""}); return o; }
+function emptySel(){ const o={}; CATEGORIES.forEach(c=>o[c.id]={opt:null,multi:[],free:"",color:null}); return o; }
 const S = {
   view:"index", ai:"mj", people:1, activePerson:0, activeCat:"subject",
   persons:[emptySel(), emptySel()], scene:emptySel(),
@@ -418,7 +476,7 @@ $("#peopleSeg").querySelectorAll("button").forEach(b=>b.addEventListener("click"
 }));
 
 function catHasValue(catId){
-  const check = sel => sel[catId].opt!==null || (sel[catId].multi&&sel[catId].multi.length>0) || sel[catId].free.trim()!=="";
+  const check = sel => sel[catId].opt!==null || (sel[catId].multi&&sel[catId].multi.length>0) || sel[catId].free.trim()!=="" || (sel[catId].color!==null && sel[catId].color!==undefined);
   const c=catById(catId);
   if(c.scope==="person") return S.persons.slice(0,S.people).some((_,i)=>check(S.persons[i]));
   return check(S.scene);
@@ -429,6 +487,12 @@ function renderCats(){
     return `<button class="cat-item ${c.id===S.activeCat?'on':''} ${catHasValue(c.id)?'has':''}" data-cat="${c.id}"><span class="pip"></span><span class="en">${c.en}</span><span class="jp">${c.jp}${lock}</span></button>`;
   }).join("");
   document.querySelectorAll(".cat-item").forEach(b=>b.addEventListener("click",()=>{ S.activeCat=b.dataset.cat; renderCats(); renderPanel(); }));
+}
+function chipsHtml(c, sel){
+  const chip = (o,i)=>`<button class="chip ${c.multi ? (sel.multi.includes(i)?'on':'') : (sel.opt===i?'on':'')}" data-opt="${i}">${o[2]&&HAIR_ICONS[o[2]]?`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${HAIR_ICONS[o[2]]}</svg>`:""}${esc(o[0])}</button>`;
+  if(!c.spans) return c.opts.map(chip).join("");
+  let h=""; c.spans.forEach(([label, start, len])=>{ h+=`<div class="group-label">${label}</div>` + c.opts.slice(start, start+len).map((o,k)=>chip(o, start+k)).join(""); });
+  return h;
 }
 function renderPanel(){
   const c = catById(S.activeCat), sel = selOf(c.id), locked = !!S.locks[c.id];
@@ -442,13 +506,14 @@ function renderPanel(){
     <p class="desc">${c.desc}</p>
     <div class="chips">
       <button class="chip none ${c.multi ? (sel.multi.length===0?'on':'') : (sel.opt===null?'on':'')}" data-opt="none">指定なし</button>
-      ${c.opts.map((o,i)=>`<button class="chip ${c.multi ? (sel.multi.includes(i)?'on':'') : (sel.opt===i?'on':'')}" data-opt="${i}">${esc(o[0])}</button>`).join("")}
+      ${chipsHtml(c, sel)}
     </div>
+    ${c.color?`<div class="group-label">COLOR — 衣装の色</div><div class="chips"><button class="chip ${sel.color===null||sel.color===undefined?'on':''}" data-color="none">指定なし</button>${COLORS.map((cc,i)=>`<button class="chip ${sel.color===i?'on':''}" data-color="${i}">${cc[0]}</button>`).join("")}</div>`:""}
     ${c.multi?'<div class="hint" style="font-size:11px;color:var(--muted);margin-top:8px">この項目は複数選択できます。</div>':""}
     <div class="freein">
       <label>FREE INPUT — 自由入力</label>
-      <input type="text" id="freeIn" placeholder="選択肢にない表現を日本語で（未翻訳のまま出力に残ります）" value="${esc(sel.free)}">
-      <div class="hint">辞書にない言葉は翻訳されず、英語出力では ⟦青字⟧ で示されます。</div>
+      <input type="text" id="freeIn" placeholder="選択肢にない表現を日本語で" value="${esc(sel.free)}">
+      <div class="hint">よく使う言葉は自動で英語に変換されます。変換できない言葉だけ、英語出力で ⟦青字⟧ になります。</div>
     </div>
     <div class="lockrow">
       <button class="lockbtn ${locked?'on':''}" id="lockBtn">${locked?"🔒 LOCKED（固定中）":"LOCK（この項目を固定）"}</button>
@@ -463,6 +528,7 @@ function renderPanel(){
     }
     renderPanel(); renderCats(); renderOutput();
   }));
+  $("#panel").querySelectorAll("[data-color]").forEach(ch=>ch.addEventListener("click",()=>{ sel.color = ch.dataset.color==="none" ? null : +ch.dataset.color; renderPanel(); renderCats(); renderOutput(); }));
   $("#freeIn").addEventListener("input",e=>{ sel.free=e.target.value; renderCats(); renderOutput(); });
   $("#lockBtn").addEventListener("click",()=>{ S.locks[c.id]=!S.locks[c.id]; renderPanel(); renderCats(); });
   $("#panel").querySelectorAll(".person-switch button").forEach(b=>b.addEventListener("click",()=>{ S.activePerson=+b.dataset.p; renderPanel(); }));
@@ -471,8 +537,9 @@ function renderPanel(){
 /* ---- output assembly ---- */
 function pushSel(en, jp, c, sel){
   if(c.multi){ (sel.multi||[]).forEach(i=>{ en.push({t:c.opts[i][1]}); jp.push(c.opts[i][0]); }); }
-  else if(sel.opt!==null){ en.push({t:c.opts[sel.opt][1]}); jp.push(c.opts[sel.opt][0]); }
-  if(sel.free.trim()){ en.push({t:sel.free.trim(),free:true}); jp.push(sel.free.trim()); }
+  else if(sel.opt!==null && sel.opt!==undefined){ en.push({t:c.opts[sel.opt][1]}); jp.push(c.opts[sel.opt][0]); }
+  if(c.color && sel.color!==null && sel.color!==undefined){ en.push({t:"outfit in "+COLORS[sel.color][1]}); jp.push("衣装の色："+COLORS[sel.color][0]); }
+  if(sel.free.trim()){ translateFree(sel.free.trim()).forEach(p=>en.push(p)); jp.push(sel.free.trim()); }
 }
 function personParts(pi){
   const en=[], jp=[];
@@ -547,7 +614,7 @@ $("#btnRandom").addEventListener("click",()=>{
 $("#btnClear").addEventListener("click",()=>{
   CATEGORIES.forEach(c=>{
     if(S.locks[c.id]) return;
-    const clear = sel => { sel.opt=null; sel.multi=[]; sel.free=""; };
+    const clear = sel => { sel.opt=null; sel.multi=[]; sel.free=""; sel.color=null; };
     if(c.scope==="person"){ S.persons.forEach(p=>clear(p[c.id])); } else clear(S.scene[c.id]);
   });
   renderCats(); renderPanel(); renderOutput();
@@ -559,7 +626,7 @@ function loadArc(){ try{ return JSON.parse(localStorage.getItem(ARC_KEY))||[]; }
 function saveArc(a){ localStorage.setItem(ARC_KEY, JSON.stringify(a)); }
 function snapshotState(){ return JSON.parse(JSON.stringify({ai:S.ai,people:S.people,persons:S.persons,scene:S.scene,locks:S.locks,ar:S.ar,neg:S.neg})); }
 function applySnapshot(s){
-  S.ai=s.ai; S.people=s.people; S.persons=s.persons; S.scene=s.scene; S.locks=s.locks||{}; S.ar=s.ar; S.neg=s.neg||""; S.activePerson=0;
+  S.ai=s.ai; S.people=s.people; S.persons=(s.persons||[]).map(p=>Object.assign(emptySel(),p)); while(S.persons.length<2) S.persons.push(emptySel()); S.scene=Object.assign(emptySel(), s.scene||{}); S.locks=s.locks||{}; S.ar=s.ar; S.neg=s.neg||""; S.activePerson=0;
   [...S.persons, S.scene].forEach(store=>CATEGORIES.forEach(c=>{ if(store[c.id] && !Array.isArray(store[c.id].multi)) store[c.id].multi=[]; }));
   document.querySelectorAll("#aiTabs button").forEach(x=>x.classList.toggle("on",x.dataset.ai===S.ai));
   $("#peopleSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.p===S.people));
