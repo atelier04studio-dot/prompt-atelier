@@ -332,14 +332,17 @@ const CATEGORIES = [
    {label:"肌・その他", opts:[["そばかす","freckles"],["泣きぼくろ","a mole under the eye"]]}
   ]},
  {id:"hairstyle", en:"HAIRSTYLE", jp:"髪型", scope:"person", desc:"髪型です。色は次の「髪色」で選びます。",
-  opts:[["ウルフカット","wolf cut","wolf"],["ロングストレート","long straight hair","long"],["セミロング","medium-length hair","semi"],["ボブ","bob haircut","bob"],["ショートカット","short haircut","short"],["マッシュ","mashroom haircut","short"],["ツーブロック","two-block haircut","short"],["センターパート","center-parted hair","center"],["七三分け","side-parted hair (7:3)","short"],["ポニーテール","ponytail","ponytail"],["ツインテール","twintails","twintails"],["ハーフアップ","half-up hairstyle","ponytail"],["お団子ヘア","hair bun","bun"],["三つ編み","braided hair","braid"],["編み込み","braided hair","braid"],["姫カット","hime cut","hime"],["パーマ・ウェーブ","wavy permed hair","wave"],["外ハネ","outward-flipped hair ends","wave"],["シースルーバング","see-through bangs","bob"],["前髪なし","no bangs, forehead exposed","long"],["濡れ髪","wet-look hair","long"],["毛束感のある髪","hair with defined strands and texture","wolf"],["ベリーショート","very short hair, buzz cut","short"]]},
+  groups:[
+   {label:"短い系", opts:[["ショートカット","short haircut","short"],["マッシュ","mashroom haircut","short"],["ツーブロック","two-block haircut","short"],["センターパート","center-parted hair","center"],["七三分け","side-parted hair (7:3)","short"],["ベリーショート","very short hair, buzz cut","short"],["ボブ","bob haircut","bob"]]},
+   {label:"長い系", opts:[["ロングストレート","long straight hair","long"],["セミロング","medium-length hair","semi"],["ウルフカット","wolf cut","wolf"],["姫カット","hime cut","hime"],["ポニーテール","ponytail","ponytail"],["ツインテール","twintails","twintails"],["ハーフアップ","half-up hairstyle","ponytail"],["お団子ヘア","hair bun","bun"],["三つ編み","braided hair","braid"],["編み込み","braided hair","braid"],["パーマ・ウェーブ","wavy permed hair","wave"],["外ハネ","outward-flipped hair ends","wave"],["シースルーバング","see-through bangs","bob"],["前髪なし","no bangs, forehead exposed","long"],["濡れ髪","wet-look hair","long"],["毛束感のある髪","hair with defined strands and texture","wolf"]]}
+  ]},
  {id:"haircolor", en:"HAIR COLOR", jp:"髪色", scope:"person", desc:"髪の色です。",
   opts:[["黒","black hair"],["銀","silver hair"],["プラチナ","platinum hair"],["茶（ブラウン）","brown hair"],["ダークブラウン","dark brown hair"],["金（ブロンド）","blonde hair"],["アッシュグレー","ash grey hair"],["赤（レッド）","red hair"],["青（ブルー）","blue hair"],["ピンク","pink hair"],["紫（パープル）","purple hair"],["白（ホワイト）","white hair"],["緑（グリーン）","green hair"],["水色","light blue hair"],["オレンジ","orange hair"],["グラデーション","gradient-colored hair"],["インナーカラー","inner color hair"],["メッシュ・ハイライト","highlighted hair"],["ハイトーン","high-tone colored hair"]]},
  {id:"expression", en:"EXPRESSION", jp:"表情", scope:"person", desc:"表情です。視線は次の項目で別に選べます。",
   opts:[["微笑み","gentle smile"],["笑顔","bright smile"],["口を開けて笑う","laughing with mouth open"],["真剣な表情","serious expression"],["無表情","expressionless"],["憂いのある表情","melancholic expression"],["怒り","angry expression"],["驚き","surprised expression"],["ウィンク","winking"],["舌を出す","playfully sticking tongue out"],["照れ笑い","embarrassed smile"],["頬を染める","blushing"],["泣き顔","tearful expression"],["眠そう","sleepy expression"],["ドヤ顔","smug expression"],["あくび","yawning"],["口を尖らせる","pouting"]]},
  {id:"gaze", en:"GAZE", jp:"視線", scope:"person", desc:"視線の向きです。表情と組み合わせられます。",
   opts:[["カメラ目線","looking at the viewer"],["横目","looking sideways"],["目を伏せる","eyes cast down"],["伏し目がち","downcast eyes"],["上目遣い","looking up from under lashes"],["遠くを見る","gazing into the distance"],["相手を見つめる","gazing at the other person"],["目を閉じる","eyes closed"],["見返り","looking back over shoulder"]]},
- {id:"outfit", en:"OUTFIT", jp:"衣装・装飾", scope:"person", color:true, desc:"衣装と装飾品です。下の色も選べます。",
+ {id:"outfit", en:"OUTFIT", jp:"衣装・装飾", scope:"person", color:true, pattern:true, desc:"衣装と装飾品です。下の色・模様も選べます。",
   groups:[
    {label:"スーツ・制服", opts:[["黒スーツ","black suit"],["スーツ","suit"],["軍服","military uniform"],["制服","school uniform"],["執事服","butler outfit"],["メイド服","maid outfit"],["白衣","white lab coat"]]},
    {label:"和服", opts:[["和服","kimono"],["着物（男物）","men's kimono"],["浴衣","yukata"],["袴","hakama"]]},
@@ -368,6 +371,7 @@ const CATEGORIES = [
 ];
 /* grouped categories: flatten opts and remember spans for rendering */
 CATEGORIES.forEach(c=>{ if(c.groups){ c.spans=[]; c.opts=[]; c.groups.forEach(g=>{ c.spans.push([g.label, c.opts.length, g.opts.length]); c.opts.push(...g.opts); }); } });
+const PATTERNS = [["無地","a plain, solid design"],["ストライプ","a striped pattern"],["チェック","a checked pattern"],["花柄","a floral pattern"],["ドット（水玉）","a polka dot pattern"],["ボーダー","a border stripe pattern"],["迷彩","a camouflage pattern"],["ペイズリー","a paisley pattern"],["千鳥格子","a houndstooth pattern"],["レース","lace fabric"],["グラデーション","a gradient design"],["レオパード","a leopard print"]];
 const COLORS = [["黒","black"],["白","white"],["赤","red"],["紺","navy"],["青","blue"],["緑","green"],["ピンク","pink"],["ベージュ","beige"],["グレー","grey"],["紫","purple"],["水色","light blue"],["黄色","yellow"],["金","gold"],["銀","silver"]];
 /* simple hairstyle pictograms (stroke drawings) */
 const HAIR_ICONS = {
@@ -428,7 +432,7 @@ const QUICK_PRESETS = [
 function allParts(s,m){ EDIT_PARTS.forEach(p=>s.parts[p.id]=m); }
 
 /* ================= STATE ================= */
-function emptySel(){ const o={}; CATEGORIES.forEach(c=>o[c.id]={opt:null,multi:[],free:"",color:null}); return o; }
+function emptySel(){ const o={}; CATEGORIES.forEach(c=>o[c.id]={opt:null,multi:[],free:"",color:null,pattern:null}); return o; }
 const S = {
   view:"index", ai:"mj", people:1, activePerson:0, activeCat:"subject",
   persons:[emptySel(), emptySel()], scene:emptySel(),
@@ -476,7 +480,7 @@ $("#peopleSeg").querySelectorAll("button").forEach(b=>b.addEventListener("click"
 }));
 
 function catHasValue(catId){
-  const check = sel => sel[catId].opt!==null || (sel[catId].multi&&sel[catId].multi.length>0) || sel[catId].free.trim()!=="" || (sel[catId].color!==null && sel[catId].color!==undefined);
+  const check = sel => sel[catId].opt!==null || (sel[catId].multi&&sel[catId].multi.length>0) || sel[catId].free.trim()!=="" || (sel[catId].color!==null && sel[catId].color!==undefined) || (sel[catId].pattern!==null && sel[catId].pattern!==undefined);
   const c=catById(catId);
   if(c.scope==="person") return S.persons.slice(0,S.people).some((_,i)=>check(S.persons[i]));
   return check(S.scene);
@@ -509,6 +513,7 @@ function renderPanel(){
       ${chipsHtml(c, sel)}
     </div>
     ${c.color?`<div class="group-label">COLOR — 衣装の色</div><div class="chips"><button class="chip ${sel.color===null||sel.color===undefined?'on':''}" data-color="none">指定なし</button>${COLORS.map((cc,i)=>`<button class="chip ${sel.color===i?'on':''}" data-color="${i}">${cc[0]}</button>`).join("")}</div>`:""}
+    ${c.pattern?`<div class="group-label">PATTERN — 衣装の模様</div><div class="chips"><button class="chip ${sel.pattern===null||sel.pattern===undefined?'on':''}" data-pattern="none">指定なし</button>${PATTERNS.map((pp,i)=>`<button class="chip ${sel.pattern===i?'on':''}" data-pattern="${i}">${pp[0]}</button>`).join("")}</div>`:""}
     ${c.multi?'<div class="hint" style="font-size:11px;color:var(--muted);margin-top:8px">この項目は複数選択できます。</div>':""}
     <div class="freein">
       <label>FREE INPUT — 自由入力</label>
@@ -529,6 +534,7 @@ function renderPanel(){
     renderPanel(); renderCats(); renderOutput();
   }));
   $("#panel").querySelectorAll("[data-color]").forEach(ch=>ch.addEventListener("click",()=>{ sel.color = ch.dataset.color==="none" ? null : +ch.dataset.color; renderPanel(); renderCats(); renderOutput(); }));
+  $("#panel").querySelectorAll("[data-pattern]").forEach(ch=>ch.addEventListener("click",()=>{ sel.pattern = ch.dataset.pattern==="none" ? null : +ch.dataset.pattern; renderPanel(); renderCats(); renderOutput(); }));
   $("#freeIn").addEventListener("input",e=>{ sel.free=e.target.value; renderCats(); renderOutput(); });
   $("#lockBtn").addEventListener("click",()=>{ S.locks[c.id]=!S.locks[c.id]; renderPanel(); renderCats(); });
   $("#panel").querySelectorAll(".person-switch button").forEach(b=>b.addEventListener("click",()=>{ S.activePerson=+b.dataset.p; renderPanel(); }));
@@ -539,6 +545,7 @@ function pushSel(en, jp, c, sel){
   if(c.multi){ (sel.multi||[]).forEach(i=>{ en.push({t:c.opts[i][1]}); jp.push(c.opts[i][0]); }); }
   else if(sel.opt!==null && sel.opt!==undefined){ en.push({t:c.opts[sel.opt][1]}); jp.push(c.opts[sel.opt][0]); }
   if(c.color && sel.color!==null && sel.color!==undefined){ en.push({t:"outfit in "+COLORS[sel.color][1]}); jp.push("衣装の色："+COLORS[sel.color][0]); }
+  if(c.pattern && sel.pattern!==null && sel.pattern!==undefined){ en.push({t:"with "+PATTERNS[sel.pattern][1]}); jp.push("衣装の模様："+PATTERNS[sel.pattern][0]); }
   if(sel.free.trim()){ translateFree(sel.free.trim()).forEach(p=>en.push(p)); jp.push(sel.free.trim()); }
 }
 function personParts(pi){
@@ -614,7 +621,7 @@ $("#btnRandom").addEventListener("click",()=>{
 $("#btnClear").addEventListener("click",()=>{
   CATEGORIES.forEach(c=>{
     if(S.locks[c.id]) return;
-    const clear = sel => { sel.opt=null; sel.multi=[]; sel.free=""; sel.color=null; };
+    const clear = sel => { sel.opt=null; sel.multi=[]; sel.free=""; sel.color=null; sel.pattern=null; };
     if(c.scope==="person"){ S.persons.forEach(p=>clear(p[c.id])); } else clear(S.scene[c.id]);
   });
   renderCats(); renderPanel(); renderOutput();
