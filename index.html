@@ -356,7 +356,7 @@ const CATEGORIES = [
  {id:"subject", en:"SUBJECT", jp:"人物", scope:"person", desc:"人物の基本設定です。",
   opts:[["若い男性","a young man"],["若い女性","a young woman"],["少年","a boy"],["少女","a girl"],["青年","a young adult man"],["大人の男性","an adult man"],["大人の女性","an adult woman"],["老人","an elderly man"],["老婦人","an elderly woman"],["少年と少女","a boy and a girl"],["子供","a child"],["双子","twins"],["カップル","a couple"],["複数人のグループ","a group of people"]]},
  {id:"body", en:"APPEARANCE", jp:"外見・体型", scope:"person", desc:"年齢感、身長、体型など。",
-  opts:[["長身","tall"],["小柄","petite"],["細身","slim build"],["がっしりした体型","muscular build"],["背が高くて筋肉質","tall and muscular build"],["中肉中背","average build"],["背が高く細身","tall and slender"],["華奢","delicate build"],["しなやかな体型","lean toned body"],["色白","fair skin"],["小麦色の肌","tanned skin"],["健康的な体型","healthy, fit body"],["ぽっちゃり","chubby build"]]},
+  opts:[["長身","tall"],["小柄","petite"],["細身","slim build"],["がっしりした体型","muscular build"],["背が高くて筋肉質","tall and muscular build"],["中肉中背","average build"],["背が高く細身","tall and slender"],["華奢","delicate build"],["しなやかな体型","lean toned body"],["色白","fair skin"],["小麦色の肌","tanned skin"],["健康的な体型","healthy, fit body"],["ぽっちゃり","chubby build"],["女性らしい体型","feminine figure"]]},
  {id:"facevibe", en:"FACE DIRECTION", jp:"顔の方向性", scope:"person", multi:true, desc:"顔の印象の方向性です。複数選択できます（例：男らしい＋美しい）。",
   opts:[["綺麗系","elegant, refined beauty"],["美しい","beautiful face"],["かわいい","cute face"],["男らしい","masculine face"],["女らしい","feminine face"],["大人っぽい","mature-looking face"],["幼い","youthful, baby-faced"],["中性的","androgynous face"],["凛々しい","dignified, sharp-looking face"],["柔らかな印象","soft, gentle facial impression"],["クール","cool, composed look"],["色っぽい","alluring look"],["知的","intelligent look"],["ワイルド","wild, rugged look"],["清楚","pure, neat and clean look"],["爽やか","fresh, refreshing look"],["天然","natural, unadorned look"],["ミステリアス","mysterious look"],["エレガント","elegant look"]]},
  {id:"facefeat", en:"FACE FEATURES", jp:"顔の特徴", scope:"person", multi:true, desc:"パーツごとに選べます。複数選択できます。",
@@ -368,7 +368,7 @@ const CATEGORIES = [
    {label:"肌・その他", opts:[["そばかす","freckles"],["泣きぼくろ","a mole under the eye"]]}
   ]},
  {id:"eyecolor", en:"EYE COLOR", jp:"瞳の色", scope:"person", desc:"瞳の色です。",
-  opts:[["黒","black eyes"],["ダークブラウン","dark brown eyes"],["茶色","brown eyes"],["ライトブラウン","light brown eyes"],["ヘーゼル","hazel eyes"],["グレー","grey eyes"],["青","blue eyes"],["緑","green eyes"],["紫","purple eyes"],["赤","red eyes"],["金","golden eyes"],["銀","silver eyes"],["ピンク","pink eyes"],["オッドアイ（左右で違う色）","heterochromia, different colored eyes"]]},
+  opts:[["黒","black eyes"],["ダークブラウン","dark brown eyes"],["茶色","brown eyes"],["ライトブラウン","light brown eyes"],["ヘーゼル","hazel eyes"],["ダークグレー","dark grey eyes"],["グレー","grey eyes"],["青","blue eyes"],["緑","green eyes"],["紫","purple eyes"],["赤","red eyes"],["金","golden eyes"],["銀","silver eyes"],["ピンク","pink eyes"],["オッドアイ（左右で違う色）","heterochromia, different colored eyes"]]},
  {id:"hairstyle", en:"HAIRSTYLE", jp:"髪型", scope:"person", desc:"髪型です。色は次の「髪色」で選びます。",
   groups:[
    {label:"短い系", opts:[["ショートカット","short haircut","short"],["マッシュ","mashroom haircut","short"],["ツーブロック","two-block haircut","short"],["センターパート","center-parted hair","center"],["七三分け","side-parted hair (7:3)","short"],["ベリーショート","very short hair, buzz cut","short"],["ボブ","bob haircut","bob"],["スパイキーショート","spiky short hair","short"],["アップバング","up-bang hairstyle with exposed forehead","short"],["オールバック","slicked-back hair","short"],["フェードカット","fade haircut","short"],["メンズウルフ","men's wolf cut","wolf"],["メンズパーマ","men's perm with soft waves","wave"],["コンマヘア","comma hair","center"]]},
@@ -390,7 +390,7 @@ const CATEGORIES = [
   groups:[
    {label:"スーツ・制服", opts:[["黒スーツ","black suit"],["スーツ","suit"],["軍服","military uniform"],["制服","school uniform"],["執事服","butler outfit"],["メイド服","maid outfit"],["白衣","white lab coat"]]},
    {label:"和服", opts:[["和服","kimono"],["着物（男物）","men's kimono"],["浴衣","yukata"],["袴","hakama"]]},
-   {label:"カジュアル", opts:[["白シャツ","white shirt"],["パーカー","hoodie"],["ニット","knit sweater"],["デニムコーデ","denim outfit"],["ジャケット","jacket"],["革ジャン","leather jacket"],["ロングコート","long coat"],["Tシャツ","t-shirt"],["カジュアル","casual clothes"]]},
+   {label:"カジュアル", opts:[["白シャツ","white shirt"],["黒シャツ","black shirt"],["パーカー","hoodie"],["ニット","knit sweater"],["デニムコーデ","denim outfit"],["ジャケット","jacket"],["革ジャン","leather jacket"],["ロングコート","long coat"],["Tシャツ","t-shirt"],["カジュアル","casual clothes"]]},
    {label:"ドレス・フォーマル", opts:[["ドレス","elegant dress"],["ワンピース","one-piece dress"],["タキシード","tuxedo"],["ウェディングドレス","wedding dress"]]},
    {label:"部屋着・その他", opts:[["パジャマ","pajamas"],["スポーツウェア","sportswear"],["水着","swimsuit"],["エプロン","apron"]]},
    {label:"装飾品", opts:[["眼鏡","glasses"],["ピアス","earrings"],["黒手袋","black gloves"],["ネックレス","necklace"],["帽子","hat"],["マフラー","scarf"],["腕時計","wristwatch"],["指輪","ring"]]}
@@ -446,6 +446,10 @@ function translateFree(text){
   flush(); return parts;
 }
 const catById = id => CATEGORIES.find(c=>c.id===id);
+/* heterochromia: eyecolor opt whose en starts with "heterochromia"; eyeR/eyeL hold eyecolor opt indexes */
+const heteroIdx = () => catById("eyecolor").opts.findIndex(o=>o[1].startsWith("heterochromia"));
+const isHetero = (c,sel) => c.id==="eyecolor" && sel.opt!==null && sel.opt!==undefined && sel.opt===heteroIdx();
+const eyeColorEn = i => { const w=catById("eyecolor").opts[i][1].replace(/ eyes$/,""); return w==="golden" ? "gold" : w; };
 
 /* EDIT parts */
 const EDIT_PARTS = [
@@ -476,7 +480,7 @@ const QUICK_PRESETS = [
 function allParts(s,m){ EDIT_PARTS.forEach(p=>s.parts[p.id]=m); }
 
 /* ================= STATE ================= */
-function emptySel(){ const o={}; CATEGORIES.forEach(c=>o[c.id]={opt:null,multi:[],free:"",color:null,pattern:null}); return o; }
+function emptySel(){ const o={}; CATEGORIES.forEach(c=>o[c.id]={opt:null,multi:[],free:"",color:null,pattern:null,eyeR:null,eyeL:null}); return o; }
 const S = {
   view:"index", ai:"mj", people:1, activePerson:0, activeCat:"subject",
   persons:[emptySel(), emptySel()], scene:emptySel(),
@@ -558,6 +562,7 @@ function renderPanel(){
     </div>
     ${c.color?`<div class="group-label">COLOR — 衣装の色</div><div class="chips"><button class="chip ${sel.color===null||sel.color===undefined?'on':''}" data-color="none">指定なし</button>${COLORS.map((cc,i)=>`<button class="chip ${sel.color===i?'on':''}" data-color="${i}">${cc[0]}</button>`).join("")}</div>`:""}
     ${c.pattern?`<div class="group-label">PATTERN — 衣装の模様</div><div class="chips"><button class="chip ${sel.pattern===null||sel.pattern===undefined?'on':''}" data-pattern="none">指定なし</button>${PATTERNS.map((pp,i)=>`<button class="chip ${sel.pattern===i?'on':''}" data-pattern="${i}">${pp[0]}</button>`).join("")}</div>`:""}
+    ${isHetero(c,sel)?["R","L"].map(side=>`<div class="group-label">${side==="R"?"RIGHT EYE — 右目の色":"LEFT EYE — 左目の色"}</div><div class="chips"><button class="chip ${(side==="R"?sel.eyeR:sel.eyeL)===null||(side==="R"?sel.eyeR:sel.eyeL)===undefined?'on':''}" data-eye="${side}" data-eyeopt="none">指定なし</button>${c.opts.map((o,i)=>i===heteroIdx()?"":`<button class="chip ${(side==="R"?sel.eyeR:sel.eyeL)===i?'on':''}" data-eye="${side}" data-eyeopt="${i}">${esc(o[0])}</button>`).join("")}</div>`).join(""):""}
     ${c.multi?'<div class="hint" style="font-size:11px;color:var(--muted);margin-top:8px">この項目は複数選択できます。</div>':""}
     <div class="freein">
       <label>FREE INPUT — 自由入力</label>
@@ -568,7 +573,7 @@ function renderPanel(){
       <button class="lockbtn ${locked?'on':''}" id="lockBtn">${locked?"🔒 LOCKED（固定中）":"LOCK（この項目を固定）"}</button>
       <span class="note">固定した項目は RANDOM / CLEAR の対象外になります。</span>
     </div>`;
-  $("#panel").querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click",()=>{
+  $("#panel").querySelectorAll(".chip[data-opt]").forEach(ch=>ch.addEventListener("click",()=>{
     if(c.multi){
       if(ch.dataset.opt==="none") sel.multi=[];
       else { const i=+ch.dataset.opt, ix=sel.multi.indexOf(i); if(ix>=0) sel.multi.splice(ix,1); else sel.multi.push(i); }
@@ -579,6 +584,7 @@ function renderPanel(){
   }));
   $("#panel").querySelectorAll("[data-color]").forEach(ch=>ch.addEventListener("click",()=>{ sel.color = ch.dataset.color==="none" ? null : +ch.dataset.color; renderPanel(); renderCats(); renderOutput(); }));
   $("#panel").querySelectorAll("[data-pattern]").forEach(ch=>ch.addEventListener("click",()=>{ sel.pattern = ch.dataset.pattern==="none" ? null : +ch.dataset.pattern; renderPanel(); renderCats(); renderOutput(); }));
+  $("#panel").querySelectorAll("[data-eye]").forEach(ch=>ch.addEventListener("click",()=>{ const v = ch.dataset.eyeopt==="none" ? null : +ch.dataset.eyeopt; if(ch.dataset.eye==="R") sel.eyeR=v; else sel.eyeL=v; renderPanel(); renderCats(); renderOutput(); }));
   $("#freeIn").addEventListener("input",e=>{ sel.free=e.target.value; renderCats(); renderOutput(); });
   $("#lockBtn").addEventListener("click",()=>{ S.locks[c.id]=!S.locks[c.id]; renderPanel(); renderCats(); });
   $("#panel").querySelectorAll(".person-switch button").forEach(b=>b.addEventListener("click",()=>{ S.activePerson=+b.dataset.p; renderPanel(); }));
@@ -587,6 +593,17 @@ function renderPanel(){
 /* ---- output assembly ---- */
 function pushSel(en, jp, c, sel){
   if(c.multi){ (sel.multi||[]).forEach(i=>{ en.push({t:c.opts[i][1]}); jp.push(c.opts[i][0]); }); }
+  else if(isHetero(c,sel)){
+    const r=(sel.eyeR!==null&&sel.eyeR!==undefined&&c.opts[sel.eyeR])?sel.eyeR:null;
+    const l=(sel.eyeL!==null&&sel.eyeL!==undefined&&c.opts[sel.eyeL])?sel.eyeL:null;
+    if(r===null && l===null){ en.push({t:c.opts[sel.opt][1]}); jp.push(c.opts[sel.opt][0]); }
+    else {
+      const enParts=["heterochromia"]; if(r!==null) enParts.push("right eye "+eyeColorEn(r)); if(l!==null) enParts.push("left eye "+eyeColorEn(l));
+      en.push({t:enParts.join(", ")});
+      const jpParts=[]; if(r!==null) jpParts.push("右："+c.opts[r][0]); if(l!==null) jpParts.push("左："+c.opts[l][0]);
+      jp.push("オッドアイ（"+jpParts.join("／")+"）");
+    }
+  }
   else if(sel.opt!==null && sel.opt!==undefined){ en.push({t:c.opts[sel.opt][1]}); jp.push(c.opts[sel.opt][0]); }
   if(c.color && sel.color!==null && sel.color!==undefined){ en.push({t:"outfit in "+COLORS[sel.color][1]}); jp.push("衣装の色："+COLORS[sel.color][0]); }
   if(c.pattern && sel.pattern!==null && sel.pattern!==undefined){ en.push({t:"with "+PATTERNS[sel.pattern][1]}); jp.push("衣装の模様："+PATTERNS[sel.pattern][0]); }
@@ -656,7 +673,8 @@ $("#btnRandom").addEventListener("click",()=>{
     if(S.locks[c.id]) return;
     const apply = sel => { if(Math.random()>=0.75) return;
       if(c.multi){ const n=1+Math.floor(Math.random()*2), pool=[...c.opts.keys()]; sel.multi=[]; for(let k=0;k<n;k++) sel.multi.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
-      else sel.opt = Math.floor(Math.random()*c.opts.length); };
+      else { sel.opt = Math.floor(Math.random()*c.opts.length);
+        if(c.id==="eyecolor"){ if(sel.opt===heteroIdx()){ const pool=c.opts.map((o,i)=>i).filter(i=>i!==heteroIdx()); sel.eyeR=pool.splice(Math.floor(Math.random()*pool.length),1)[0]; sel.eyeL=pool.splice(Math.floor(Math.random()*pool.length),1)[0]; } else { sel.eyeR=null; sel.eyeL=null; } } } };
     if(c.scope==="person"){ for(let i=0;i<S.people;i++) apply(S.persons[i][c.id]); }
     else apply(S.scene[c.id]);
   });
@@ -665,7 +683,7 @@ $("#btnRandom").addEventListener("click",()=>{
 $("#btnClear").addEventListener("click",()=>{
   CATEGORIES.forEach(c=>{
     if(S.locks[c.id]) return;
-    const clear = sel => { sel.opt=null; sel.multi=[]; sel.free=""; sel.color=null; sel.pattern=null; };
+    const clear = sel => { sel.opt=null; sel.multi=[]; sel.free=""; sel.color=null; sel.pattern=null; sel.eyeR=null; sel.eyeL=null; };
     if(c.scope==="person"){ S.persons.forEach(p=>clear(p[c.id])); } else clear(S.scene[c.id]);
   });
   renderCats(); renderPanel(); renderOutput();
@@ -675,10 +693,12 @@ $("#btnClear").addEventListener("click",()=>{
 const ARC_KEY="pa_archive_v1";
 function loadArc(){ try{ return JSON.parse(localStorage.getItem(ARC_KEY))||[]; }catch(e){ return []; } }
 function saveArc(a){ localStorage.setItem(ARC_KEY, JSON.stringify(a)); }
-function snapshotState(){ return JSON.parse(JSON.stringify({ai:S.ai,people:S.people,persons:S.persons,scene:S.scene,locks:S.locks,ar:S.ar,neg:S.neg})); }
+function snapshotState(){ return JSON.parse(JSON.stringify({v:2,ai:S.ai,people:S.people,persons:S.persons,scene:S.scene,locks:S.locks,ar:S.ar,neg:S.neg})); }
 function applySnapshot(s){
+  /* v1->v2 (2026-12-13): ダークグレー挿入(eyecolor index>=5)と黒シャツ挿入(outfit index>=12)でずれる旧インデックスを補正 */
+  if(!s.v || s.v<2){ (s.persons||[]).forEach(p=>{ if(p.eyecolor && p.eyecolor.opt!==null && p.eyecolor.opt!==undefined && p.eyecolor.opt>=5) p.eyecolor.opt++; if(p.outfit && p.outfit.opt!==null && p.outfit.opt!==undefined && p.outfit.opt>=12) p.outfit.opt++; }); }
   S.ai=s.ai; S.people=s.people; S.persons=(s.persons||[]).map(p=>Object.assign(emptySel(),p)); while(S.persons.length<2) S.persons.push(emptySel()); S.scene=Object.assign(emptySel(), s.scene||{}); S.locks=s.locks||{}; S.ar=s.ar; S.neg=s.neg||""; S.activePerson=0;
-  [...S.persons, S.scene].forEach(store=>CATEGORIES.forEach(c=>{ if(store[c.id] && !Array.isArray(store[c.id].multi)) store[c.id].multi=[]; }));
+  [...S.persons, S.scene].forEach(store=>CATEGORIES.forEach(c=>{ if(!store[c.id]) store[c.id]={opt:null,multi:[],free:"",color:null,pattern:null,eyeR:null,eyeL:null}; if(!Array.isArray(store[c.id].multi)) store[c.id].multi=[]; if(store[c.id].eyeR===undefined) store[c.id].eyeR=null; if(store[c.id].eyeL===undefined) store[c.id].eyeL=null; }));
   document.querySelectorAll("#aiTabs button").forEach(x=>x.classList.toggle("on",x.dataset.ai===S.ai));
   $("#peopleSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.p===S.people));
   $("#arSel").value=S.ar; $("#negIn").value=S.neg;
