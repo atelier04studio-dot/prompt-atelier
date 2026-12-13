@@ -410,8 +410,8 @@ const CATEGORIES = [
   ]},
  {id:"light", en:"LIGHT & COLOR", jp:"光・色彩", scope:"scene", desc:"光の当たり方と色調です。",
   opts:[["柔らかい自然光","soft natural light"],["夕景","sunset light"],["逆光","backlit"],["月明かり","moonlight"],["深紅の背景","deep crimson background"],["群青の背景","ultramarine background"],["青灰色の背景","blue-grey background"],["モノクロ","monochrome"],["暖色","warm tones"],["寒色","cool tones"],["映画のような光","cinematic lighting"],["明るい昼光","bright daylight"],["室内光","indoor lighting"],["ゴールデンアワー","golden hour"],["ブルーアワー","blue hour"],["パステルカラー","pastel colors"],["ビビッドな色彩","vivid colors"],["くすみカラー","muted, dusty colors"],["高コントラスト","high contrast"]]},
- {id:"style", en:"STYLE", jp:"画風・質感", scope:"scene", desc:"画風と仕上がりの質感です。",
-  opts:[["写実的","photorealistic"],["アニメ調","anime style"],["漫画調","manga style"],["水彩画","watercolor painting"],["油彩画","oil painting"],["繊細な線画","delicate line art"],["映画風","cinematic"],["厚塗り","impasto painting"],["ドット絵","pixel art"],["3DCG","3D render"],["写真風","photo style"],["イラスト風","illustration style"],["少女漫画風","shoujo manga style"],["少年漫画風","shonen manga style"],["絵本風","picture book style"],["レトロ","retro style"],["サイバーパンク","cyberpunk"],["ファンタジー","fantasy art"],["ちびキャラ","chibi style"],["フラットなベクターイラスト","flat vector illustration"]]}
+ {id:"style", en:"STYLE", jp:"画風・質感", scope:"scene", multi:true, desc:"画風と仕上がりの質感です。複数選択できます（例：繊細な日本の漫画イラスト＋少女漫画風）。",
+  opts:[["写実的","photorealistic"],["アニメ調","anime style"],["漫画調","manga style"],["繊細な日本の漫画イラスト","delicate Japanese manga illustration"],["水彩画","watercolor painting"],["油彩画","oil painting"],["繊細な線画","delicate line art"],["映画風","cinematic"],["厚塗り","impasto painting"],["ドット絵","pixel art"],["3DCG","3D render"],["写真風","photo style"],["イラスト風","illustration style"],["少女漫画風","shoujo manga style"],["少年漫画風","shonen manga style"],["絵本風","picture book style"],["レトロ","retro style"],["サイバーパンク","cyberpunk"],["ファンタジー","fantasy art"],["ちびキャラ","chibi style"],["フラットなベクターイラスト","flat vector illustration"]]}
 ];
 /* grouped categories: flatten opts and remember spans for rendering */
 CATEGORIES.forEach(c=>{ if(c.groups){ c.spans=[]; c.opts=[]; c.groups.forEach(g=>{ c.spans.push([g.label, c.opts.length, g.opts.length]); c.opts.push(...g.opts); }); } });
@@ -693,10 +693,12 @@ $("#btnClear").addEventListener("click",()=>{
 const ARC_KEY="pa_archive_v1";
 function loadArc(){ try{ return JSON.parse(localStorage.getItem(ARC_KEY))||[]; }catch(e){ return []; } }
 function saveArc(a){ localStorage.setItem(ARC_KEY, JSON.stringify(a)); }
-function snapshotState(){ return JSON.parse(JSON.stringify({v:2,ai:S.ai,people:S.people,persons:S.persons,scene:S.scene,locks:S.locks,ar:S.ar,neg:S.neg})); }
+function snapshotState(){ return JSON.parse(JSON.stringify({v:3,ai:S.ai,people:S.people,persons:S.persons,scene:S.scene,locks:S.locks,ar:S.ar,neg:S.neg})); }
 function applySnapshot(s){
   /* v1->v2 (2026-12-13): ダークグレー挿入(eyecolor index>=5)と黒シャツ挿入(outfit index>=12)でずれる旧インデックスを補正 */
   if(!s.v || s.v<2){ (s.persons||[]).forEach(p=>{ if(p.eyecolor && p.eyecolor.opt!==null && p.eyecolor.opt!==undefined && p.eyecolor.opt>=5) p.eyecolor.opt++; if(p.outfit && p.outfit.opt!==null && p.outfit.opt!==undefined && p.outfit.opt>=12) p.outfit.opt++; }); }
+  /* v2->v3 (2026-12-13): STYLE複数選択化。「繊細な日本の漫画イラスト」挿入(style index>=3は+1)し、旧単一optをmulti配列へ移行 */
+  if(!s.v || s.v<3){ const st=s.scene&&s.scene.style; if(st){ if(st.opt!==null && st.opt!==undefined){ const i=st.opt>=3?st.opt+1:st.opt; st.multi=[i]; st.opt=null; } else if(!Array.isArray(st.multi)) st.multi=[]; } }
   S.ai=s.ai; S.people=s.people; S.persons=(s.persons||[]).map(p=>Object.assign(emptySel(),p)); while(S.persons.length<2) S.persons.push(emptySel()); S.scene=Object.assign(emptySel(), s.scene||{}); S.locks=s.locks||{}; S.ar=s.ar; S.neg=s.neg||""; S.activePerson=0;
   [...S.persons, S.scene].forEach(store=>CATEGORIES.forEach(c=>{ if(!store[c.id]) store[c.id]={opt:null,multi:[],free:"",color:null,pattern:null,eyeR:null,eyeL:null}; if(!Array.isArray(store[c.id].multi)) store[c.id].multi=[]; if(store[c.id].eyeR===undefined) store[c.id].eyeR=null; if(store[c.id].eyeL===undefined) store[c.id].eyeL=null; }));
   document.querySelectorAll("#aiTabs button").forEach(x=>x.classList.toggle("on",x.dataset.ai===S.ai));
