@@ -355,8 +355,10 @@ const AI_TARGETS = [
 const CATEGORIES = [
  {id:"subject", en:"SUBJECT", jp:"人物", scope:"person", desc:"人物の基本設定です。",
   opts:[["若い男性","a young man"],["若い女性","a young woman"],["少年","a boy"],["少女","a girl"],["青年","a young adult man"],["大人の男性","an adult man"],["大人の女性","an adult woman"],["老人","an elderly man"],["老婦人","an elderly woman"],["少年と少女","a boy and a girl"],["子供","a child"],["双子","twins"],["カップル","a couple"],["複数人のグループ","a group of people"]]},
- {id:"body", en:"APPEARANCE", jp:"外見・体型", scope:"person", desc:"年齢感、身長、体型など。",
-  opts:[["長身","tall"],["小柄","petite"],["細身","slim build"],["がっしりした体型","muscular build"],["背が高くて筋肉質","tall and muscular build"],["中肉中背","average build"],["背が高く細身","tall and slender"],["華奢","delicate build"],["しなやかな体型","lean toned body"],["色白","fair skin"],["小麦色の肌","tanned skin"],["健康的な体型","healthy, fit body"],["ぽっちゃり","chubby build"],["女性らしい体型","feminine figure"]]},
+ {id:"body", en:"BODY TYPE", jp:"体型", scope:"person", desc:"身長と体型です。肌の色は次の「肌」で別に選べます。",
+  opts:[["長身","tall"],["小柄","petite"],["細身","slim build"],["がっしりした体型","muscular build"],["背が高くて筋肉質","tall and muscular build"],["中肉中背","average build"],["背が高く細身","tall and slender"],["華奢","delicate build"],["しなやかな体型","lean toned body"],["健康的な体型","healthy, fit body"],["ぽっちゃり","chubby build"],["女性らしい体型","feminine figure"]]},
+ {id:"skin", en:"SKIN", jp:"肌", scope:"person", desc:"肌の色と質感です。体型とは別に選べます。",
+  opts:[["色白","fair pale skin"],["透き通るような白い肌","translucent porcelain-white skin"],["白い肌","white skin"],["健康的な肌色","healthy natural skin tone"],["小麦色の肌","tanned wheat-colored skin"],["日焼けした肌","sun-tanned skin"],["褐色の肌","brown skin"],["つやのある肌","glowing, lustrous skin"],["きめ細かい肌","smooth, fine-textured skin"]]},
  {id:"facevibe", en:"FACE DIRECTION", jp:"顔の方向性", scope:"person", multi:true, desc:"顔の印象の方向性です。複数選択できます（例：男らしい＋美しい）。",
   opts:[["綺麗系","elegant, refined beauty"],["美しい","beautiful face"],["かわいい","cute face"],["男らしい","masculine face"],["女らしい","feminine face"],["大人っぽい","mature-looking face"],["幼い","youthful, baby-faced"],["中性的","androgynous face"],["凛々しい","dignified, sharp-looking face"],["柔らかな印象","soft, gentle facial impression"],["クール","cool, composed look"],["色っぽい","alluring look"],["知的","intelligent look"],["ワイルド","wild, rugged look"],["清楚","pure, neat and clean look"],["爽やか","fresh, refreshing look"],["天然","natural, unadorned look"],["ミステリアス","mysterious look"],["エレガント","elegant look"]]},
  {id:"facefeat", en:"FACE FEATURES", jp:"顔の特徴", scope:"person", multi:true, desc:"パーツごとに選べます。複数選択できます。",
@@ -696,7 +698,7 @@ $("#btnClear").addEventListener("click",()=>{
 const ARC_KEY="pa_archive_v1";
 function loadArc(){ try{ return JSON.parse(localStorage.getItem(ARC_KEY))||[]; }catch(e){ return []; } }
 function saveArc(a){ localStorage.setItem(ARC_KEY, JSON.stringify(a)); }
-function snapshotState(){ return JSON.parse(JSON.stringify({v:4,ai:S.ai,people:S.people,persons:S.persons,scene:S.scene,locks:S.locks,ar:S.ar,neg:S.neg})); }
+function snapshotState(){ return JSON.parse(JSON.stringify({v:5,ai:S.ai,people:S.people,persons:S.persons,scene:S.scene,locks:S.locks,ar:S.ar,neg:S.neg})); }
 function applySnapshot(s){
   /* v1->v2 (2026-12-13): ダークグレー挿入(eyecolor index>=5)と黒シャツ挿入(outfit index>=12)でずれる旧インデックスを補正 */
   if(!s.v || s.v<2){ (s.persons||[]).forEach(p=>{ if(p.eyecolor && p.eyecolor.opt!==null && p.eyecolor.opt!==undefined && p.eyecolor.opt>=5) p.eyecolor.opt++; if(p.outfit && p.outfit.opt!==null && p.outfit.opt!==undefined && p.outfit.opt>=12) p.outfit.opt++; }); }
@@ -704,6 +706,8 @@ function applySnapshot(s){
   if(!s.v || s.v<3){ const st=s.scene&&s.scene.style; if(st){ if(st.opt!==null && st.opt!==undefined){ const i=st.opt>=3?st.opt+1:st.opt; st.multi=[i]; st.opt=null; } else if(!Array.isArray(st.multi)) st.multi=[]; } }
   /* v3->v4 (2026-12-18): 「無地背景」挿入(background index>=23は+1)。前髪カテゴリ追加・シャツ表記変更はインデックス不変 */
   if(!s.v || s.v<4){ const bg=s.scene&&s.scene.background; if(bg && bg.opt!==null && bg.opt!==undefined && bg.opt>=23) bg.opt++; }
+  /* v4->v5 (2026-12-18): 体型と肌を分離。旧bodyの色白(9)・小麦色(10)はskinへ移し、それ以降は-2 */
+  if(!s.v || s.v<5){ (s.persons||[]).forEach(p=>{ const b=p.body; if(b && b.opt!==null && b.opt!==undefined){ if(b.opt===9||b.opt===10){ if(!p.skin) p.skin={opt:null,multi:[],free:"",color:null,pattern:null,eyeR:null,eyeL:null}; p.skin.opt=b.opt===9?0:4; b.opt=null; } else if(b.opt>10) b.opt-=2; } }); }
   S.ai=s.ai; S.people=s.people; S.persons=(s.persons||[]).map(p=>Object.assign(emptySel(),p)); while(S.persons.length<2) S.persons.push(emptySel()); S.scene=Object.assign(emptySel(), s.scene||{}); S.locks=s.locks||{}; S.ar=s.ar; S.neg=s.neg||""; S.activePerson=0;
   [...S.persons, S.scene].forEach(store=>CATEGORIES.forEach(c=>{ if(!store[c.id]) store[c.id]={opt:null,multi:[],free:"",color:null,pattern:null,eyeR:null,eyeL:null}; if(!Array.isArray(store[c.id].multi)) store[c.id].multi=[]; if(store[c.id].eyeR===undefined) store[c.id].eyeR=null; if(store[c.id].eyeL===undefined) store[c.id].eyeL=null; }));
   document.querySelectorAll("#aiTabs button").forEach(x=>x.classList.toggle("on",x.dataset.ai===S.ai));
