@@ -374,6 +374,8 @@ const CATEGORIES = [
    {label:"短い系", opts:[["ショートカット","short haircut","short"],["マッシュ","mashroom haircut","short"],["ツーブロック","two-block haircut","short"],["センターパート","center-parted hair","center"],["七三分け","side-parted hair (7:3)","short"],["ベリーショート","very short hair, buzz cut","short"],["ボブ","bob haircut","bob"],["スパイキーショート","spiky short hair","short"],["アップバング","up-bang hairstyle with exposed forehead","short"],["オールバック","slicked-back hair","short"],["フェードカット","fade haircut","short"],["メンズウルフ","men's wolf cut","wolf"],["メンズパーマ","men's perm with soft waves","wave"],["コンマヘア","comma hair","center"]]},
    {label:"長い系", opts:[["ロングストレート","long straight hair","long"],["セミロング","medium-length hair","semi"],["ウルフカット","wolf cut","wolf"],["姫カット","hime cut","hime"],["ポニーテール","ponytail","ponytail"],["低いポニーテール","low ponytail","ponytail"],["低い位置のひとつ結び","hair tied low in a single knot","ponytail"],["ツインテール","twintails","twintails"],["ハーフアップ","half-up hairstyle","ponytail"],["お団子ヘア","hair bun","bun"],["三つ編み","braided hair","braid"],["編み込み","braided hair","braid"],["パーマ・ウェーブ","wavy permed hair","wave"],["外ハネ","outward-flipped hair ends","wave"],["シースルーバング","see-through bangs","bob"],["前髪なし","no bangs, forehead exposed","long"],["濡れ髪","wet-look hair","long"],["毛束感のある髪","hair with defined strands and texture","wolf"]]}
   ]},
+ {id:"bangs", en:"BANGS", jp:"前髪", scope:"person", desc:"前髪だけを個別に指定できます。髪型と組み合わせて選んでください。",
+  opts:[["前髪あり（眉上）","short bangs ending above the eyebrows"],["前髪あり（眉にかかる）","bangs reaching the eyebrows"],["長い前髪（目にかかる）","long bangs falling over the eyes"],["ぱっつん前髪","blunt straight bangs"],["斜め前髪","side-swept bangs"],["センターパートの前髪","center-parted bangs framing both sides of the face"],["シースルーバング","thin see-through bangs"],["かき上げ前髪","swept-up bangs exposing the forehead"],["前髪なし","no bangs, forehead fully exposed"]]},
  {id:"haircolor", en:"HAIR COLOR", jp:"髪色", scope:"person", desc:"髪の色です。",
   opts:[["黒","black hair"],["銀","silver hair"],["プラチナ","platinum hair"],["茶（ブラウン）","brown hair"],["ダークブラウン","dark brown hair"],["金（ブロンド）","blonde hair"],["アッシュグレー","ash grey hair"],["赤（レッド）","red hair"],["青（ブルー）","blue hair"],["ピンク","pink hair"],["紫（パープル）","purple hair"],["白（ホワイト）","white hair"],["緑（グリーン）","green hair"],["水色","light blue hair"],["オレンジ","orange hair"],["グラデーション","gradient-colored hair"],["インナーカラー","inner color hair"],["メッシュ・ハイライト","highlighted hair"],["ハイトーン","high-tone colored hair"]]},
  {id:"expression", en:"EXPRESSION", jp:"表情", scope:"person", desc:"表情です。視線は次の項目で別に選べます。",
@@ -390,7 +392,7 @@ const CATEGORIES = [
   groups:[
    {label:"スーツ・制服", opts:[["黒スーツ","black suit"],["スーツ","suit"],["軍服","military uniform"],["制服","school uniform"],["執事服","butler outfit"],["メイド服","maid outfit"],["白衣","white lab coat"]]},
    {label:"和服", opts:[["和服","kimono"],["着物（男物）","men's kimono"],["浴衣","yukata"],["袴","hakama"]]},
-   {label:"カジュアル", opts:[["白シャツ","white shirt"],["黒シャツ","black shirt"],["パーカー","hoodie"],["ニット","knit sweater"],["デニムコーデ","denim outfit"],["ジャケット","jacket"],["革ジャン","leather jacket"],["ロングコート","long coat"],["Tシャツ","t-shirt"],["カジュアル","casual clothes"]]},
+   {label:"カジュアル", opts:[["襟付きシャツ","a collared button-up shirt with a visible shirt collar and front buttons, not a t-shirt"],["襟付きシャツ（袖まくり）","a collared button-up shirt with a visible shirt collar, front buttons and rolled-up sleeves, not a t-shirt"],["パーカー","hoodie"],["ニット","knit sweater"],["デニムコーデ","denim outfit"],["ジャケット","jacket"],["革ジャン","leather jacket"],["ロングコート","long coat"],["Tシャツ","a t-shirt with a round crew neckline, no collar, no buttons"],["カジュアル","casual clothes"]]},
    {label:"ドレス・フォーマル", opts:[["ドレス","elegant dress"],["ワンピース","one-piece dress"],["タキシード","tuxedo"],["ウェディングドレス","wedding dress"]]},
    {label:"部屋着・その他", opts:[["パジャマ","pajamas"],["スポーツウェア","sportswear"],["水着","swimsuit"],["エプロン","apron"]]},
    {label:"装飾品", opts:[["眼鏡","glasses"],["ピアス","earrings"],["黒手袋","black gloves"],["ネックレス","necklace"],["帽子","hat"],["マフラー","scarf"],["腕時計","wristwatch"],["指輪","ring"]]}
@@ -401,22 +403,23 @@ const CATEGORIES = [
   opts:[["全身","full body shot"],["上半身","upper body shot"],["バストアップ","close-up portrait"],["顔のアップ","extreme close-up of the face"],["膝上ショット","cowboy shot, framed from the knees up"],["引きの構図","long shot, small figure in scenery"],["広角","wide shot"],["二人並び","two people standing side by side"],["自撮り風","selfie style"],["シネマスコープ風","cinematic widescreen framing"]]},
  {id:"angle", en:"ANGLE", jp:"アングル", scope:"scene", desc:"カメラの角度・向きです。",
   opts:[["正面","front view"],["斜めから","three-quarter view"],["横顔","profile view"],["後ろ姿","from behind"],["見上げるアングル","low angle"],["見下ろすアングル","high angle"],["真上から","directly from above"],["後ろ斜めから","from behind at an angle"],["傾いたアングル","dutch angle, tilted frame"]]},
- {id:"background", en:"BACKGROUND", jp:"背景・場所", scope:"scene", desc:"場所と背景です。",
+ {id:"background", en:"BACKGROUND", jp:"背景・場所", scope:"scene", color:true, colorLabel:"背景の色", colorEn:"plain solid background in ", colorJp:"背景の色：", desc:"場所と背景です。無地背景は下の色も選べます。",
   groups:[
    {label:"室内", opts:[["和室","Japanese-style room"],["洋館の室内","western mansion interior"],["カフェ","cafe interior"],["図書館","library"],["教室","classroom"],["オフィス","office"],["自宅のリビング","living room at home"],["美術館","art museum interior"]]},
    {label:"街・施設", opts:[["夜の街","city street at night"],["雨の路地","rainy alley"],["神社","Shinto shrine"],["都会のビル街","downtown cityscape"],["駅","train station"],["遊園地","amusement park"],["温泉","hot spring"]]},
    {label:"自然・田舎", opts:[["森","forest"],["海辺","seaside"],["雪景色","snowy landscape"],["公園","park"],["ビーチ","beach"],["花畑","flower field"],["星空","starry sky"],["田園風景","rural countryside landscape"]]},
-   {label:"その他", opts:[["白背景","plain white background"],["グレーのスタジオ背景","studio shot, grey background"],["廃墟","ruins"]]}
+   {label:"無地", opts:[["無地背景","plain solid-color background, no scenery, no objects"],["白背景","plain white background"],["グレーのスタジオ背景","studio shot, grey background"]]},
+   {label:"その他", opts:[["廃墟","ruins"]]}
   ]},
  {id:"light", en:"LIGHT & COLOR", jp:"光・色彩", scope:"scene", desc:"光の当たり方と色調です。",
   opts:[["柔らかい自然光","soft natural light"],["夕景","sunset light"],["逆光","backlit"],["月明かり","moonlight"],["深紅の背景","deep crimson background"],["群青の背景","ultramarine background"],["青灰色の背景","blue-grey background"],["モノクロ","monochrome"],["暖色","warm tones"],["寒色","cool tones"],["映画のような光","cinematic lighting"],["明るい昼光","bright daylight"],["室内光","indoor lighting"],["ゴールデンアワー","golden hour"],["ブルーアワー","blue hour"],["パステルカラー","pastel colors"],["ビビッドな色彩","vivid colors"],["くすみカラー","muted, dusty colors"],["高コントラスト","high contrast"]]},
  {id:"style", en:"STYLE", jp:"画風・質感", scope:"scene", multi:true, desc:"画風と仕上がりの質感です。複数選択できます（例：繊細な日本の漫画イラスト＋少女漫画風）。",
-  opts:[["写実的","photorealistic"],["アニメ調","anime style"],["漫画調","manga style"],["繊細な日本の漫画イラスト","delicate Japanese manga illustration"],["水彩画","watercolor painting"],["油彩画","oil painting"],["繊細な線画","delicate line art"],["映画風","cinematic"],["厚塗り","impasto painting"],["ドット絵","pixel art"],["3DCG","3D render"],["写真風","photo style"],["イラスト風","illustration style"],["少女漫画風","shoujo manga style"],["少年漫画風","shonen manga style"],["絵本風","picture book style"],["レトロ","retro style"],["サイバーパンク","cyberpunk"],["ファンタジー","fantasy art"],["ちびキャラ","chibi style"],["フラットなベクターイラスト","flat vector illustration"]]}
+  opts:[["写実的","photorealistic"],["アニメ調","anime style"],["漫画調","manga style"],["繊細な日本の漫画イラスト","delicate Japanese manga illustration"],["水彩画","watercolor painting"],["油彩画","oil painting"],["繊細な線画","delicate line art"],["映画風","cinematic"],["厚塗り","impasto painting"],["ドット絵","pixel art"],["3DCG","3D render"],["写真風","photo style"],["イラスト風","illustration style"],["少女漫画風","shoujo manga style"],["少年漫画風","shonen manga style"],["絵本風","picture book style"],["レトロ","retro style"],["サイバーパンク","cyberpunk"],["ファンタジー","fantasy art"],["ちびキャラ","chibi style"],["フラットなベクターイラスト","flat vector illustration"],["シンプルな線","simple clean line art, minimal uncluttered lines"]]}
 ];
 /* grouped categories: flatten opts and remember spans for rendering */
 CATEGORIES.forEach(c=>{ if(c.groups){ c.spans=[]; c.opts=[]; c.groups.forEach(g=>{ c.spans.push([g.label, c.opts.length, g.opts.length]); c.opts.push(...g.opts); }); } });
 const PATTERNS = [["無地","a plain, solid design"],["ストライプ","a striped pattern"],["チェック","a checked pattern"],["花柄","a floral pattern"],["ドット（水玉）","a polka dot pattern"],["ボーダー","a border stripe pattern"],["迷彩","a camouflage pattern"],["ペイズリー","a paisley pattern"],["千鳥格子","a houndstooth pattern"],["レース","lace fabric"],["グラデーション","a gradient design"],["レオパード","a leopard print"]];
-const COLORS = [["黒","black"],["白","white"],["赤","red"],["紺","navy"],["青","blue"],["緑","green"],["ピンク","pink"],["ベージュ","beige"],["グレー","grey"],["紫","purple"],["水色","light blue"],["黄色","yellow"],["金","gold"],["銀","silver"]];
+const COLORS = [["黒","black"],["白","white"],["赤","red"],["紺","navy"],["青","blue"],["緑","green"],["ピンク","pink"],["ベージュ","beige"],["グレー","grey"],["紫","purple"],["水色","light blue"],["黄色","yellow"],["金","gold"],["銀","silver"],["深紅","deep crimson"],["群青","ultramarine"],["青灰色","blue-grey"],["クリーム","cream"],["茶","brown"],["オレンジ","orange"]];
 /* simple hairstyle pictograms (stroke drawings) */
 const HAIR_ICONS = {
  long:'<path d="M10 44 L10 19 C10 7 38 7 38 19 L38 44 L30 44 L30 23 C30 16 18 16 18 23 L18 44 Z"/><ellipse cx="24" cy="27" rx="7.5" ry="9.5"/>',
@@ -560,7 +563,7 @@ function renderPanel(){
       <button class="chip none ${c.multi ? (sel.multi.length===0?'on':'') : (sel.opt===null?'on':'')}" data-opt="none">指定なし</button>
       ${chipsHtml(c, sel)}
     </div>
-    ${c.color?`<div class="group-label">COLOR — 衣装の色</div><div class="chips"><button class="chip ${sel.color===null||sel.color===undefined?'on':''}" data-color="none">指定なし</button>${COLORS.map((cc,i)=>`<button class="chip ${sel.color===i?'on':''}" data-color="${i}">${cc[0]}</button>`).join("")}</div>`:""}
+    ${c.color?`<div class="group-label">COLOR — ${c.colorLabel||"衣装の色"}</div><div class="chips"><button class="chip ${sel.color===null||sel.color===undefined?'on':''}" data-color="none">指定なし</button>${COLORS.map((cc,i)=>`<button class="chip ${sel.color===i?'on':''}" data-color="${i}">${cc[0]}</button>`).join("")}</div>`:""}
     ${c.pattern?`<div class="group-label">PATTERN — 衣装の模様</div><div class="chips"><button class="chip ${sel.pattern===null||sel.pattern===undefined?'on':''}" data-pattern="none">指定なし</button>${PATTERNS.map((pp,i)=>`<button class="chip ${sel.pattern===i?'on':''}" data-pattern="${i}">${pp[0]}</button>`).join("")}</div>`:""}
     ${isHetero(c,sel)?["R","L"].map(side=>`<div class="group-label">${side==="R"?"RIGHT EYE — 右目の色":"LEFT EYE — 左目の色"}</div><div class="chips"><button class="chip ${(side==="R"?sel.eyeR:sel.eyeL)===null||(side==="R"?sel.eyeR:sel.eyeL)===undefined?'on':''}" data-eye="${side}" data-eyeopt="none">指定なし</button>${c.opts.map((o,i)=>i===heteroIdx()?"":`<button class="chip ${(side==="R"?sel.eyeR:sel.eyeL)===i?'on':''}" data-eye="${side}" data-eyeopt="${i}">${esc(o[0])}</button>`).join("")}</div>`).join(""):""}
     ${c.multi?'<div class="hint" style="font-size:11px;color:var(--muted);margin-top:8px">この項目は複数選択できます。</div>':""}
@@ -605,7 +608,7 @@ function pushSel(en, jp, c, sel){
     }
   }
   else if(sel.opt!==null && sel.opt!==undefined){ en.push({t:c.opts[sel.opt][1]}); jp.push(c.opts[sel.opt][0]); }
-  if(c.color && sel.color!==null && sel.color!==undefined){ en.push({t:"outfit in "+COLORS[sel.color][1]}); jp.push("衣装の色："+COLORS[sel.color][0]); }
+  if(c.color && sel.color!==null && sel.color!==undefined){ en.push({t:(c.colorEn||"outfit in ")+COLORS[sel.color][1]}); jp.push((c.colorJp||"衣装の色：")+COLORS[sel.color][0]); }
   if(c.pattern && sel.pattern!==null && sel.pattern!==undefined){ en.push({t:"with "+PATTERNS[sel.pattern][1]}); jp.push("衣装の模様："+PATTERNS[sel.pattern][0]); }
   if(sel.free.trim()){ translateFree(sel.free.trim()).forEach(p=>en.push(p)); jp.push(sel.free.trim()); }
 }
@@ -693,12 +696,14 @@ $("#btnClear").addEventListener("click",()=>{
 const ARC_KEY="pa_archive_v1";
 function loadArc(){ try{ return JSON.parse(localStorage.getItem(ARC_KEY))||[]; }catch(e){ return []; } }
 function saveArc(a){ localStorage.setItem(ARC_KEY, JSON.stringify(a)); }
-function snapshotState(){ return JSON.parse(JSON.stringify({v:3,ai:S.ai,people:S.people,persons:S.persons,scene:S.scene,locks:S.locks,ar:S.ar,neg:S.neg})); }
+function snapshotState(){ return JSON.parse(JSON.stringify({v:4,ai:S.ai,people:S.people,persons:S.persons,scene:S.scene,locks:S.locks,ar:S.ar,neg:S.neg})); }
 function applySnapshot(s){
   /* v1->v2 (2026-12-13): ダークグレー挿入(eyecolor index>=5)と黒シャツ挿入(outfit index>=12)でずれる旧インデックスを補正 */
   if(!s.v || s.v<2){ (s.persons||[]).forEach(p=>{ if(p.eyecolor && p.eyecolor.opt!==null && p.eyecolor.opt!==undefined && p.eyecolor.opt>=5) p.eyecolor.opt++; if(p.outfit && p.outfit.opt!==null && p.outfit.opt!==undefined && p.outfit.opt>=12) p.outfit.opt++; }); }
   /* v2->v3 (2026-12-13): STYLE複数選択化。「繊細な日本の漫画イラスト」挿入(style index>=3は+1)し、旧単一optをmulti配列へ移行 */
   if(!s.v || s.v<3){ const st=s.scene&&s.scene.style; if(st){ if(st.opt!==null && st.opt!==undefined){ const i=st.opt>=3?st.opt+1:st.opt; st.multi=[i]; st.opt=null; } else if(!Array.isArray(st.multi)) st.multi=[]; } }
+  /* v3->v4 (2026-12-18): 「無地背景」挿入(background index>=23は+1)。前髪カテゴリ追加・シャツ表記変更はインデックス不変 */
+  if(!s.v || s.v<4){ const bg=s.scene&&s.scene.background; if(bg && bg.opt!==null && bg.opt!==undefined && bg.opt>=23) bg.opt++; }
   S.ai=s.ai; S.people=s.people; S.persons=(s.persons||[]).map(p=>Object.assign(emptySel(),p)); while(S.persons.length<2) S.persons.push(emptySel()); S.scene=Object.assign(emptySel(), s.scene||{}); S.locks=s.locks||{}; S.ar=s.ar; S.neg=s.neg||""; S.activePerson=0;
   [...S.persons, S.scene].forEach(store=>CATEGORIES.forEach(c=>{ if(!store[c.id]) store[c.id]={opt:null,multi:[],free:"",color:null,pattern:null,eyeR:null,eyeL:null}; if(!Array.isArray(store[c.id].multi)) store[c.id].multi=[]; if(store[c.id].eyeR===undefined) store[c.id].eyeR=null; if(store[c.id].eyeL===undefined) store[c.id].eyeL=null; }));
   document.querySelectorAll("#aiTabs button").forEach(x=>x.classList.toggle("on",x.dataset.ai===S.ai));
